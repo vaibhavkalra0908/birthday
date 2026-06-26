@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Happy Birthday ❤️</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffd6e0);
+      }
+
+      .container {
+        text-align: center;
+        color: white;
+        /* z-index: 2; */
+      }
+
+      h1 {
+        font-family: "Great Vibes", cursive;
+        font-size: 80px;
+        margin-bottom: 15px;
+        animation: fadeDown 1.5s ease;
+      }
+
+      h2 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        animation: fadeUp 1.5s ease;
+      }
+
+      p {
+        font-size: 18px;
+        max-width: 650px;
+        margin: auto;
+        line-height: 1.8;
+        opacity: 0.95;
+      }
+
+      button {
+        margin-top: 45px;
+        padding: 20px 45px;
+        font-size: 22px;
+        border: none;
+        border-radius: 60px;
+        cursor: pointer;
+
+        background: white;
+        color: #ff4d79;
+        font-weight: bold;
+
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+
+        transition: 0.4s;
+
+        animation: pulse 2s infinite;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+      }
+
+      .popup {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.5s;
+      }
+
+      .popup.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .popup-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        position: relative;
+        max-width: 450px;
+        width: 90%;
+
+        animation: zoom 0.5s;
+      }
+
+      .popup img {
+        width: 100%;
+        border-radius: 15px;
+      }
+
+      .popup h2 {
+        color: #ff4d79;
+        margin-bottom: 20px;
+      }
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 18px;
+
+        font-size: 30px;
+        cursor: pointer;
+
+        color: #ff4d79;
+      }
+
+      .hearts span {
+        position: absolute;
+        bottom: -100px;
+        font-size: 25px;
+        animation: float 8s linear infinite;
+        color: white;
+      }
+
+      .hearts span:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .hearts span:nth-child(2) {
+        left: 20%;
+        animation-delay: 2s;
+      }
+      .hearts span:nth-child(3) {
+        left: 35%;
+        animation-delay: 5s;
+      }
+      .hearts span:nth-child(4) {
+        left: 50%;
+        animation-delay: 1s;
+      }
+      .hearts span:nth-child(5) {
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .hearts span:nth-child(6) {
+        left: 85%;
+        animation-delay: 4s;
+      }
+      .hearts span:nth-child(7) {
+        left: 95%;
+        animation-delay: 6s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        100% {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        50% {
+          box-shadow: 0 0 50px rgba(255, 255, 255, 1);
+        }
+
+        100% {
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+      }
+
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes zoom {
+        from {
+          transform: scale(0.5);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 52px;
+        }
+
+        h2 {
+          font-size: 24px;
+        }
+
+        button {
+          font-size: 18px;
+          padding: 18px 35px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="hearts">
+      <span>❤️</span>
+      <span>❤️</span>
+      <span>🤍</span>
+      <span>💖</span>
+      <span>💕</span>
+      <span>💗</span>
+      <span>💝</span>
+    </div>
+
+    <div class="container">
+      <h1>Happy Birthday</h1>
+
+      <h2>🎉 Happy 24th Birthday My Love 🎉</h2>
+
+      <p>
+        Today is all about celebrating the most beautiful person in my life. May
+        your smile shine brighter than ever and may every dream in your heart
+        come true. You deserve endless happiness, love, laughter and countless
+        beautiful memories. ❤️
+      </p>
+
+      <button id="surprise">🎁 Open For Surprise</button>
+    </div>
+
+    <div class="popup" id="popup">
+      <div class="popup-content">
+        <div class="close">&times;</div>
+
+        <h2>Surprise ❤️</h2>
+
+        <!-- Replace this with your own GIF -->
+        <img src="cat2.gif" alt="Birthday Surprise" />
+      </div>
+    </div>
+
+    <script>
+      const btn = document.getElementById("surprise");
+      const popup = document.getElementById("popup");
+      const close = document.querySelector(".close");
+
+      btn.onclick = () => {
+        popup.classList.add("active");
+      };
+
+      close.onclick = () => {
+        popup.classList.remove("active");
+      };
+
+      popup.onclick = (e) => {
+        if (e.target === popup) {
+          popup.classList.remove("active");
+        }
+      };
+    </script>
+  </body>
+</html>
